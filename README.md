@@ -22,23 +22,23 @@ A console banking application in Java, connected to Microsoft SQL Server through
 - DatabaseConnection.java - opens the database connection
 
 ## Database
-
+```sql
 CREATE TABLE users (
-    userId   INT PRIMARY KEY IDENTITY,
-    name     NVARCHAR(100),
-    password NVARCHAR(100),
-    balance  DECIMAL(18,2)
+  userId INT PRIMARY KEY IDENTITY(1001, 1),
+  userName NVARCHAR(100) NOT NULL,
+  password NVARCHAR(255) NOT NULL,
+  balance BIGINT NOT NULL DEFAULT 0 CHECK (balance >= 0)
 );
 
 CREATE TABLE history (
-    id        INT PRIMARY KEY IDENTITY,
-    userId    INT,
-    operation NVARCHAR(50),
-    amount    DECIMAL(18,2),
-    createdAt DATETIME DEFAULT GETDATE()
+  historyId INT PRIMARY KEY IDENTITY(1, 1),
+  user_id INT NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  message NVARCHAR(255) NOT NULL,
+  createdAt DATETIME NOT NULL DEFAULT GETDATE(),
+  CONSTRAINT FK_History_Users FOREIGN KEY (user_id) REFERENCES users(userId) ON DELETE CASCADE
 );
-Adjust the column names to match the code.
-
+```
 ## How to run
 
 1. Create the database and the tables above in SQL Server.
